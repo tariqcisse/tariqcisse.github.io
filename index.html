@@ -24,29 +24,28 @@
     }
 
     body {
-  min-height: 100vh;
-  background-color: #111;
-  background-image: none;
-  color: #111;
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 14px;
-  line-height: 1.6;
-  isolation: isolate;
-}
+      min-height: 100vh;
+      background-color: transparent;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      line-height: 1.6;
+      isolation: isolate;
+    }
 
-/* Tiled background with subtle grayscale and blur */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: var(--page-bg-image);
-  background-repeat: repeat;
-  background-size: 26px ;
-  background-position: top left;
-  filter: grayscale(140%) blur(1.9px);
-  pointer-events: none;
-}
+    /* Tiled background with subtle grayscale and blur */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background-image: var(--page-bg-image);
+      background-repeat: repeat;
+      background-size: 260px auto;
+      background-position: top left;
+      filter: grayscale(40%) blur(1.5px);
+      pointer-events: none;
+    }
 
     /* Navigation */
     .navbar.navbar-inverse {
@@ -225,6 +224,9 @@ body::before {
     @media (max-width: 767px) {
       body {
         font-size: 14px;
+      }
+
+      body::before {
         background-size: 190px auto;
       }
 
@@ -382,41 +384,43 @@ body::before {
   <!-- Random repeating background image -->
   <script>
     const backgroundImages = [
-    "05d73f49-e592-4738-8f2d-8c1cb3125d4b.jpeg",
-    "44jmliZ6.jpeg",
-    "IMG_0019.jpeg",
-    "IMG_0038.jpeg",
-    "IMG_0889.jpeg",
-    "IMG_0991.jpeg",
-    "IMG_2203.jpeg",
-    "IMG_2330.jpeg",
-    "IMG_2530.jpeg",
-    "IMG_3023.jpeg",
-    "IMG_3164.jpeg",
-    "IMG_3381.jpeg",
-    "IMG_4050.jpeg",
-    "IMG_6253.jpeg",
-    "IMG_6720.jpeg",
-    "IMG_6964.jpeg",
-    "IMG_7722.jpeg",
-    "IMG_7812.jpeg",
-    "IMG_8389.jpeg",
-    "IMG_9091.jpeg",
-    "IMG_9828.jpeg",
-    "Image 1.jpeg",
-    "Image 19.jpeg",
-    "Image 3.jpeg",
-    "Image.jpeg",
-    "Screenshot_20250116-093550.png",
-    "speedlol.jpg",
-    "truth.webp"
-  ];
+      "05d73f49-e592-4738-8f2d-8c1cb3125d4b.jpeg",
+      "44jmliZ6.jpeg",
+      "IMG_0019.jpeg",
+      "IMG_0038.jpeg",
+      "IMG_0889.jpeg",
+      "IMG_0991.jpeg",
+      "IMG_2203.jpeg",
+      "IMG_2330.jpeg",
+      "IMG_2530.jpeg",
+      "IMG_3023.jpeg",
+      "IMG_3164.jpeg",
+      "IMG_3381.jpeg",
+      "IMG_4050.jpeg",
+      "IMG_6253.jpeg",
+      "IMG_6720.jpeg",
+      "IMG_6964.jpeg",
+      "IMG_7722.jpeg",
+      "IMG_7812.jpeg",
+      "IMG_8389.jpeg",
+      "IMG_9091.jpeg",
+      "IMG_9828.jpeg",
+      "Image 1.jpeg",
+      "Image 19.jpeg",
+      "Image 3.jpeg",
+      "Image.jpeg",
+      "Screenshot_20250116-093550.png",
+      "speedlol.jpg",
+      "truth.webp"
+    ];
 
     const chosenImage =
       backgroundImages[Math.floor(Math.random() * backgroundImages.length)];
 
-    document.body.style.backgroundImage =
-      `url("images/${chosenImage}")`;
+    document.documentElement.style.setProperty(
+      "--page-bg-image",
+      `url("images/${chosenImage}")`
+    );
   </script>
 
 </body>
